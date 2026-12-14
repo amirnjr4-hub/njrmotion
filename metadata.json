@@ -1,0 +1,6 @@
+{
+  "name": "NJR Motion — Studio Animasi 3D Maskot",
+  "description": "Studio animasi edukasi & promosi 3D maskot untuk UMKM & kreator. Bagian dari ekosistem NJR Cell, Ciamis, Jawa Barat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
