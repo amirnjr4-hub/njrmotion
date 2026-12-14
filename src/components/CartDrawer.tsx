@@ -1,17 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
+  Copy,
   ExternalLink,
+  Landmark,
   Minus,
   Plus,
   Send,
+  ShieldCheck,
   ShoppingBag,
+  Smartphone,
   Trash2,
   X,
 } from 'lucide-react';
 import { CartItem, ClientBrief, PaymentConfig } from '../types';
 import { formatRupiah } from '../utils/format';
+import { BankBrandLogo, EWalletBrandLogos } from './PaymentBrandLogos';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -51,6 +57,27 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [brief, setBrief] = useState<ClientBrief>(INITIAL_BRIEF);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedWaUrl, setSubmittedWaUrl] = useState<string | null>(null);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+
+  const handleCopyNumber = async (key: string, number: string) => {
+    try {
+      await navigator.clipboard.writeText(number);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = number;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((prev) => (prev === key ? null : prev));
+    }, 2500);
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -278,14 +305,185 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       {formatRupiah(dpAmount)}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#9CA3AF]">
-                    Transfer resmi via Bank (Mandiri / BRI / SeaBank) atau E-Wallet{' '}
-                    <span className="font-mono text-[#F9FAFB]">{primaryWallet.number}</span> a.n.{' '}
-                    <span className="text-[#F9FAFB]">{primaryWallet.accountName}</span>.
-                  </p>
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Official Bank & E-Wallet Payment Block (Right below DP 50% summary, before WhatsApp CTA) */}
+          <div className="mt-6 space-y-3 border-t border-[#1F2937] pt-6">
+            <div>
+              <p className="text-xs font-semibold tracking-wider text-[#39FF14]">
+                TRANSFER BANK &amp; E-WALLET RESMI NJR MOTION
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
+                Salin salah satu nomor rekening bank atau E-Wallet resmi berikut untuk pembayaran DP
+                50%.
+              </p>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-[#1F2937] bg-[#111827]">
+              {/* Bank Accounts */}
+              {paymentConfig.bankAccounts.length > 0 && (
+                <div>
+                  <div className="flex items-center justify-between border-b border-[#1F2937] bg-[#090D16]/45 px-4 py-2.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#F9FAFB]">
+                      <Landmark className="h-3.5 w-3.5 text-[#39FF14]" aria-hidden="true" />
+                      <span>TRANSFER BANK RESMI</span>
+                    </div>
+                    <span className="text-[11px] text-[#9CA3AF]">a.n. AMIR NURJAMAN</span>
+                  </div>
+
+                  <div className="divide-y divide-[#1F2937]">
+                    {paymentConfig.bankAccounts.map((bank) => {
+                      const copyId = `bank-${bank.id}`;
+                      const isCopied = copiedKey === copyId;
+                      return (
+                        <div
+                          key={bank.id}
+                          className="flex flex-col justify-between gap-2.5 px-4 py-3 sm:flex-row sm:items-center"
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <BankBrandLogo bankName={bank.bankName} />
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-[#F9FAFB]">{bank.bankName}</p>
+                              <p className="text-[11px] text-[#9CA3AF]">a.n. {bank.accountName}</p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2.5 sm:justify-end">
+                            <span className="font-mono text-sm font-bold tracking-wide tabular-nums text-[#39FF14]">
+                              {bank.number}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => handleCopyNumber(copyId, bank.number)}
+                              aria-label={`Salin nomor rekening ${bank.bankName}`}
+                              className={`inline-flex min-w-[5.25rem] items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                                isCopied
+                                  ? 'border-[#39FF14] bg-[#39FF14] text-[#090D16]'
+                                  : 'border-[#1F2937] bg-[#090D16] text-[#F9FAFB] hover:border-[#39FF14]/60 hover:text-[#39FF14]'
+                              }`}
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                  <span>Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                  <span>Salin</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* E-Wallets */}
+              {paymentConfig.ewallets.length > 0 && (
+                <div className={paymentConfig.bankAccounts.length > 0 ? 'border-t border-[#1F2937]' : ''}>
+                  <div className="flex items-center justify-between border-b border-[#1F2937] bg-[#090D16]/45 px-4 py-2.5">
+                    <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#F9FAFB]">
+                      <Smartphone className="h-3.5 w-3.5 text-[#39FF14]" aria-hidden="true" />
+                      <span>E-WALLET RESMI</span>
+                    </div>
+                    <span className="text-[11px] text-[#9CA3AF]">Bebas Biaya Admin</span>
+                  </div>
+
+                  <div className="divide-y divide-[#1F2937]">
+                    {paymentConfig.ewallets.map((wallet) => {
+                      const copyId = `ewallet-${wallet.id}`;
+                      const isCopied = copiedKey === copyId;
+                      return (
+                        <div
+                          key={wallet.id}
+                          className="flex flex-col justify-between gap-3 px-4 py-3 sm:flex-row sm:items-center"
+                        >
+                          <div className="min-w-0 space-y-1.5">
+                            <EWalletBrandLogos provider={wallet.provider} />
+                            <div>
+                              <p className="text-xs font-semibold text-[#F9FAFB]">
+                                {wallet.provider}
+                              </p>
+                              <p className="text-[11px] text-[#9CA3AF]">
+                                a.n. {wallet.accountName}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2.5 sm:justify-end">
+                            <span className="font-mono text-sm font-bold tracking-wide tabular-nums text-[#39FF14]">
+                              {wallet.number}
+                            </span>
+
+                            <button
+                              type="button"
+                              onClick={() => handleCopyNumber(copyId, wallet.number)}
+                              aria-label={`Salin nomor E-Wallet ${wallet.provider}`}
+                              className={`inline-flex min-w-[5.25rem] items-center justify-center gap-1 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                                isCopied
+                                  ? 'border-[#39FF14] bg-[#39FF14] text-[#090D16]'
+                                  : 'border-[#39FF14]/50 bg-[#090D16] text-[#39FF14] hover:bg-[#39FF14] hover:text-[#090D16]'
+                              }`}
+                            >
+                              {isCopied ? (
+                                <>
+                                  <Check className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                  <span>Tersalin</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                  <span>Salin</span>
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Copy confirmation */}
+              {copiedKey && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="flex items-center justify-center gap-1.5 border-t border-[#39FF14]/30 bg-[#39FF14]/10 px-4 py-2 text-xs font-semibold text-[#39FF14]"
+                >
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>
+                    {copiedKey.startsWith('ewallet-')
+                      ? 'Nomor E-Wallet berhasil disalin!'
+                      : 'Nomor rekening berhasil disalin!'}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {/* Security Notice */}
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#1F2937] bg-[#111827] p-3.5">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#39FF14]" aria-hidden="true" />
+              <p className="text-[11px] leading-relaxed text-[#9CA3AF]">
+                <strong className="font-semibold text-[#F9FAFB]">Catatan Keamanan:</strong>{' '}
+                Pembayaran DP 50% atau pelunasan hanya dilakukan melalui rekening bank atau E-Wallet
+                resmi atas nama <strong className="text-[#F9FAFB]">Amir Nurjaman</strong> yang
+                tertera di atas. Kirim bukti transfer ke WhatsApp{' '}
+                <span className="font-mono font-semibold text-[#39FF14] tabular-nums">
+                  {paymentConfig.whatsappDisplay}
+                </span>
+                .
+              </p>
+            </div>
           </div>
 
           {/* Client Brief Form */}

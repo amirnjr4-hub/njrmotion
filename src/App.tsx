@@ -128,7 +128,7 @@ export default function App() {
           cart={cart}
           onSelectPackage={handleSelectPackage}
         />
-        <OrderPaymentSection paymentConfig={paymentConfig} />
+        <OrderPaymentSection />
         <FaqFinalCtaSection whatsappNumber={paymentConfig.whatsappNumber} />
       </main>
 
