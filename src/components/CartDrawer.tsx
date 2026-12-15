@@ -33,9 +33,20 @@ const INITIAL_BRIEF: ClientBrief = {
   clientName: '',
   brandName: '',
   businessField: '',
+  targetPlatforms: ['TikTok (9:16)', 'Instagram Reels (9:16)'],
   visualStyle: 'Hijau Neon (#39FF14)',
   notes: '',
 };
+
+const AVAILABLE_PLATFORMS = [
+  'TikTok (9:16)',
+  'Instagram Reels (9:16)',
+  'YouTube Shorts (9:16)',
+  'Facebook Reels / Fanpage (9:16)',
+  'X / Twitter (9:16 atau 16:9)',
+  'YouTube Video Panjang (16:9)',
+  'WhatsApp Story / Status',
+];
 
 const VISUAL_PRESETS = [
   'Hijau Neon (#39FF14)',
@@ -79,6 +90,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }, 2500);
   };
 
+  const handleTogglePlatform = (platform: string) => {
+    setBrief((prev) => {
+      const current = prev.targetPlatforms ?? [];
+      const exists = current.includes(platform);
+      const next = exists ? current.filter((p) => p !== platform) : [...current, platform];
+      return { ...prev, targetPlatforms: next };
+    });
+  };
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -118,6 +138,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       .map((w) => `• ${w.provider}: ${w.number} (a.n. ${w.accountName})`)
       .join('\n');
 
+    const platformsStr = (brief.targetPlatforms ?? []).join(', ') || 'TikTok, Instagram Reels, YouTube Shorts';
+
     const message = [
       'Halo *NJR Motion*, saya ingin memesan pembuatan video animasi 3D maskot dengan rincian berikut:',
       '',
@@ -131,6 +153,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       `• Nama Klien / Pemilik: ${brief.clientName.trim()}`,
       `• Nama Brand / Toko / Channel: ${brief.brandName.trim()}`,
       `• Bidang Usaha & Produk Utama: ${brief.businessField.trim() || '-'}`,
+      `• Target Platform Upload: ${platformsStr}`,
       `• Gaya Visual / Warna Brand: ${brief.visualStyle.trim() || 'Hijau Neon (#39FF14)'}`,
       `• Catatan / Link Referensi: ${brief.notes.trim() || '-'}`,
       '',
@@ -540,6 +563,39 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 placeholder="Contoh: Kuliner UMKM, Konter HP & Aksesoris, Edukasi Bisnis"
                 className="mt-1.5 w-full rounded-xl border border-[#1F2937] bg-[#111827] px-3.5 py-2.5 text-sm text-[#F9FAFB] placeholder-[#9CA3AF]/50 focus:border-[#39FF14] focus:outline-none"
               />
+            </div>
+
+            {/* Target Platforms Multi-Select Checkboxes */}
+            <div>
+              <label className="block text-xs font-semibold text-[#F9FAFB]">
+                Target Platform Upload (Pilih Semua yang Sesuai)
+              </label>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {AVAILABLE_PLATFORMS.map((platform) => {
+                  const isChecked = (brief.targetPlatforms ?? []).includes(platform);
+                  return (
+                    <button
+                      key={platform}
+                      type="button"
+                      onClick={() => handleTogglePlatform(platform)}
+                      className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer ${
+                        isChecked
+                          ? 'border-[#39FF14] bg-[#39FF14]/12 text-[#F9FAFB]'
+                          : 'border-[#1F2937] bg-[#111827] text-[#9CA3AF] hover:text-[#F9FAFB]'
+                      }`}
+                    >
+                      <span
+                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                          isChecked ? 'border-[#39FF14] bg-[#39FF14] text-[#090D16]' : 'border-[#1F2937] bg-[#090D16]'
+                        }`}
+                      >
+                        {isChecked && <Check className="h-3 w-3 stroke-[3]" aria-hidden="true" />}
+                      </span>
+                      <span className="truncate">{platform}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div>

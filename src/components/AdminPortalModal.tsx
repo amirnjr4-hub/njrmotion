@@ -72,8 +72,12 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
   // New Portfolio Draft
   const [newPortUrl, setNewPortUrl] = useState('');
   const [newPortTitle, setNewPortTitle] = useState('');
-  const [newPortCategory, setNewPortCategory] = useState('Fakta Teknologi');
+  const [newPortCategory, setNewPortCategory] = useState('Sekolah & Instansi');
   const [newPortFormat, setNewPortFormat] = useState<VideoFormat>('9:16 Shorts');
+  const [newPortBadge, setNewPortBadge] = useState('');
+  const [newPortHook, setNewPortHook] = useState('');
+  const [newPortCtaText, setNewPortCtaText] = useState('');
+  const [newPortCtaMessage, setNewPortCtaMessage] = useState('');
   const [portError, setPortError] = useState<string | null>(null);
 
   // Payment Draft
@@ -180,10 +184,18 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
       title: newPortTitle.trim(),
       format: newPortFormat,
       youtubeId: extractedId,
+      badge: newPortBadge.trim() || undefined,
+      hook: newPortHook.trim() || undefined,
+      ctaText: newPortCtaText.trim() || undefined,
+      ctaMessage: newPortCtaMessage.trim() || undefined,
     };
     onUpdatePortfolio([created, ...portfolio]);
     setNewPortUrl('');
     setNewPortTitle('');
+    setNewPortBadge('');
+    setNewPortHook('');
+    setNewPortCtaText('');
+    setNewPortCtaMessage('');
     notify('Video portofolio berhasil ditambahkan.');
   };
 
@@ -199,11 +211,11 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
 
   const handlePortfolioMetaUpdate = (
     id: string,
-    field: 'title' | 'category' | 'format',
+    field: keyof PortfolioItem,
     value: string
   ) => {
     const next = portfolio.map((item) =>
-      item.id === id ? { ...item, [field]: value } : item
+      item.id === id ? { ...item, [field]: value.trim() ? value : undefined } : item
     );
     onUpdatePortfolio(next);
   };
@@ -640,12 +652,20 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         className="rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none self-start"
                       />
                     </div>
+
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <input
                         type="text"
                         value={newPortCategory}
                         onChange={(e) => setNewPortCategory(e.target.value)}
-                        placeholder="Kategori (mis: Fakta Teknologi)"
+                        placeholder="Kategori Target (mis: Sekolah & Instansi / UMKM)"
+                        className="rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                      />
+                      <input
+                        type="text"
+                        value={newPortBadge}
+                        onChange={(e) => setNewPortBadge(e.target.value)}
+                        placeholder="Badge (mis: PPDB & PROFIL SEKOLAH)"
                         className="rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
                       />
                       <select
@@ -656,19 +676,49 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                         <option value="9:16 Shorts">9:16 Shorts</option>
                         <option value="16:9 HD">16:9 HD</option>
                       </select>
-                      <button
-                        type="submit"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#39FF14] px-4 py-2 text-xs font-bold text-[#090D16] hover:brightness-105 cursor-pointer"
-                      >
-                        <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Tambah Video</span>
-                      </button>
                     </div>
+
+                    <div>
+                      <input
+                        type="text"
+                        value={newPortHook}
+                        onChange={(e) => setNewPortHook(e.target.value)}
+                        placeholder="Hook Singkat Video (mis: Sampaikan jadwal gelombang dan fasilitas...)"
+                        className="w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <input
+                        type="text"
+                        value={newPortCtaText}
+                        onChange={(e) => setNewPortCtaText(e.target.value)}
+                        placeholder="Teks Tombol Aksi (mis: Pesan Versi Sekolah / Instansi →)"
+                        className="rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                      />
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={newPortCtaMessage}
+                          onChange={(e) => setNewPortCtaMessage(e.target.value)}
+                          placeholder="Pesan WA Otomatis (mis: Halo NJR Motion, saya tertarik...)"
+                          className="flex-1 rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                        />
+                        <button
+                          type="submit"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#39FF14] px-4 py-2 text-xs font-bold text-[#090D16] hover:brightness-105 cursor-pointer shrink-0"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Tambah Video</span>
+                        </button>
+                      </div>
+                    </div>
+
                     {portError && <p className="text-xs text-red-400">{portError}</p>}
                   </form>
 
                   {/* Portfolio List */}
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {portfolio.map((item) => (
                       <div
                         key={item.id}
@@ -687,7 +737,7 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                             />
                           </div>
                           <div className="sm:col-span-3">
-                            <label className="text-[11px] text-[#9CA3AF]">Kategori</label>
+                            <label className="text-[11px] text-[#9CA3AF]">Kategori Target</label>
                             <input
                               type="text"
                               value={item.category}
@@ -722,18 +772,72 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                           </div>
                         </div>
 
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          <div>
+                            <label className="text-[11px] text-[#9CA3AF]">Badge / Highlight Label</label>
+                            <input
+                              type="text"
+                              value={item.badge ?? ''}
+                              onChange={(e) =>
+                                handlePortfolioMetaUpdate(item.id, 'badge', e.target.value)
+                              }
+                              placeholder="mis: PPDB & PROFIL SEKOLAH"
+                              className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-[11px] text-[#9CA3AF]">
+                              Ganti Link / ID YouTube (Aktif:{' '}
+                              <span className="font-mono text-[#39FF14]">{item.youtubeId}</span>)
+                            </label>
+                            <input
+                              type="text"
+                              defaultValue={item.youtubeId}
+                              onBlur={(e) => handlePortfolioUrlUpdate(item.id, e.target.value)}
+                              placeholder="Tempel URL YouTube baru lalu klik di luar kolom"
+                              className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                            />
+                          </div>
+                        </div>
+
                         <div>
-                          <label className="text-[11px] text-[#9CA3AF]">
-                            Ganti Link / ID YouTube (Aktif:{' '}
-                            <span className="font-mono text-[#39FF14]">{item.youtubeId}</span>)
-                          </label>
+                          <label className="text-[11px] text-[#9CA3AF]">Hook Singkat</label>
                           <input
                             type="text"
-                            defaultValue={item.youtubeId}
-                            onBlur={(e) => handlePortfolioUrlUpdate(item.id, e.target.value)}
-                            placeholder="Tempel URL YouTube baru lalu klik di luar kolom"
-                            className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                            value={item.hook ?? ''}
+                            onChange={(e) =>
+                              handlePortfolioMetaUpdate(item.id, 'hook', e.target.value)
+                            }
+                            placeholder="Hook persuasif video..."
+                            className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
                           />
+                        </div>
+
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          <div>
+                            <label className="text-[11px] text-[#9CA3AF]">Teks Tombol Aksi</label>
+                            <input
+                              type="text"
+                              value={item.ctaText ?? ''}
+                              onChange={(e) =>
+                                handlePortfolioMetaUpdate(item.id, 'ctaText', e.target.value)
+                              }
+                              placeholder="mis: Pesan Versi Usaha Anda →"
+                              className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                            />
+                          </div>
+                          <div>
+                            <label className="text-[11px] text-[#9CA3AF]">Pesan WhatsApp Otomatis</label>
+                            <input
+                              type="text"
+                              value={item.ctaMessage ?? ''}
+                              onChange={(e) =>
+                                handlePortfolioMetaUpdate(item.id, 'ctaMessage', e.target.value)
+                              }
+                              placeholder="mis: Halo NJR Motion, saya tertarik membuat video..."
+                              className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                            />
+                          </div>
                         </div>
                       </div>
                     ))}

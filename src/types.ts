@@ -18,6 +18,10 @@ export interface PortfolioItem {
   title: string;
   format: VideoFormat;
   youtubeId: string;
+  badge?: string;
+  hook?: string;
+  ctaText?: string;
+  ctaMessage?: string;
 }
 
 export interface BankAccount {
@@ -50,6 +54,7 @@ export interface ClientBrief {
   clientName: string;
   brandName: string;
   businessField: string;
+  targetPlatforms?: string[];
   visualStyle: string;
   notes: string;
 }

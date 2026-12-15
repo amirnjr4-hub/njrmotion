@@ -122,7 +122,7 @@ export default function App() {
       <main>
         <Hero whatsappNumber={paymentConfig.whatsappNumber} />
         <ConversionSection />
-        <PortfolioSection items={portfolio} />
+        <PortfolioSection items={portfolio} whatsappNumber={paymentConfig.whatsappNumber} />
         <PackagesSection
           packages={packages}
           cart={cart}

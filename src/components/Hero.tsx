@@ -71,9 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ whatsappNumber }) => {
             </h1>
 
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#9CA3AF] sm:mt-4 sm:text-base lg:text-lg">
-              Solusi konten promosi &amp; edukasi siap tayang untuk TikTok, Reels, dan YouTube Shorts
-              tanpa perlu ribet tampil di depan kamera. Lengkap dengan desain maskot khusus brand,
-              naskah persuasif, suara narator natural, dan subtitle rapi.
+              Solusi konten promosi &amp; edukasi siap tayang untuk TikTok, Instagram Reels, YouTube Shorts, Facebook Reels, X (Twitter), hingga WhatsApp Story tanpa perlu ribet tampil di depan kamera. Lengkap dengan desain maskot khusus brand, naskah persuasif, suara narator natural, dan subtitle rapi.
             </p>
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:justify-start sm:gap-4">
