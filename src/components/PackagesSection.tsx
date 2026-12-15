@@ -16,6 +16,7 @@ const FILTER_TABS: FilterOption[] = [
   'Paket Satuan',
   'Paket Bulanan UMKM',
   'Add-On & Aset',
+  'Website & Bundling',
 ];
 
 export const PackagesSection: React.FC<PackagesSectionProps> = ({
@@ -38,17 +39,17 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
   return (
     <section id="paket" className="border-b border-[#1F2937] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col gap-6">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-[#39FF14]">
               KATALOG PAKET LAYANAN
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F9FAFB] sm:text-4xl [text-wrap:balance]">
-              Pilih Paket Produksi Video Animasi 3D Maskot
+              Pilih Paket Produksi Video &amp; Website Usaha
             </h2>
             <p className="mt-3 text-base text-[#9CA3AF]">
               Tersedia paket satuan untuk uji coba promosi, paket bulanan rutin untuk UMKM aktif,
-              hingga pembuatan aset maskot 3D eksklusif milik penuh Anda.
+              aset maskot 3D eksklusif, hingga pembuatan Website &amp; Bundling siap pakai.
             </p>
           </div>
 
@@ -56,7 +57,7 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
           <div
             role="tablist"
             aria-label="Filter kategori paket layanan"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#111827] p-1.5 self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#1F2937] bg-[#111827] p-1.5 self-start"
           >
             {FILTER_TABS.map((tab) => {
               const isActive = activeFilter === tab;
@@ -92,7 +93,9 @@ export const PackagesSection: React.FC<PackagesSectionProps> = ({
             {filteredPackages.map((pkg) => {
               const inCartQty = getCartQuantity(pkg.id);
               const isFeatured =
-                pkg.highlight === 'Rekomendasi UMKM Serius' || pkg.highlight === 'Terlaris';
+                pkg.highlight === 'Rekomendasi UMKM Serius' ||
+                pkg.highlight === 'Paket Komplit Paling Laris' ||
+                pkg.highlight === 'Terlaris';
 
               return (
                 <article

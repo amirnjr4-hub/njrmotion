@@ -1,4 +1,8 @@
-export type PackageCategory = 'Paket Satuan' | 'Paket Bulanan UMKM' | 'Add-On & Aset';
+export type PackageCategory =
+  | 'Paket Satuan'
+  | 'Paket Bulanan UMKM'
+  | 'Add-On & Aset'
+  | 'Website & Bundling';
 
 export interface ServicePackage {
   id: string;
@@ -22,6 +26,7 @@ export interface PortfolioItem {
   hook?: string;
   ctaText?: string;
   ctaMessage?: string;
+  thumbnailUrl?: string;
 }
 
 export interface BankAccount {

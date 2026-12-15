@@ -24,10 +24,12 @@ const VideoCardMedia: React.FC<VideoCardMediaProps> = ({
     'hqdefault'
   );
 
-  const thumbUrl =
+  const defaultThumb =
     thumbQuality === 'maxresdefault'
       ? `https://i.ytimg.com/vi/${item.youtubeId}/maxresdefault.jpg`
       : `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`;
+
+  const thumbUrl = item.thumbnailUrl || defaultThumb;
 
   if (isPlaying) {
     return (
@@ -65,37 +67,64 @@ const VideoCardMedia: React.FC<VideoCardMediaProps> = ({
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#111827] via-[#090D16] to-[#030712] p-6 text-center">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(57,255,20,0.15)_0,transparent_75%)]" />
-          <div className="relative z-10 flex flex-col items-center">
-            <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#39FF14]/30 bg-[#1F2937]/80 text-[#39FF14] shadow-[0_0_20px_rgba(57,255,20,0.25)]">
-              <Film className="h-7 w-7" aria-hidden="true" />
-            </span>
-            <span className="line-clamp-2 text-xs font-bold text-[#F9FAFB] px-2">{item.title}</span>
-            <span className="mt-2.5 inline-flex items-center gap-1 rounded-full border border-[#39FF14]/40 bg-[#39FF14]/15 px-3 py-1 text-[11px] font-semibold text-[#39FF14]">
-              Klik untuk Putar Video
+        <div className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#111827] via-[#0B111D] to-[#05080E] p-4 text-center select-none">
+          {/* Subtle grid and radial glow */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(57,255,20,0.18)_0,transparent_65%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1f293710_1px,transparent_1px),linear-gradient(to_bottom,#1f293710_1px,transparent_1px)] bg-[size:16px_16px]" />
+
+          {/* Top tag */}
+          <div className="relative z-10 w-full flex justify-between items-center text-[10px] text-[#9CA3AF]">
+            <span className="font-semibold text-[#39FF14]">{item.badge || 'NJR MOTION 3D'}</span>
+            <span className="font-mono text-[#9CA3AF]">{item.format}</span>
+          </div>
+
+          {/* Center: Glowing 3D Mascot Character */}
+          <div className="relative z-10 flex flex-col items-center my-auto py-2">
+            <div className="relative">
+              <img
+                src="/assets/aistudio/njr_motion_mascot_transparent.png"
+                alt="NJR Motion Mascot 3D"
+                className="h-28 w-28 sm:h-32 sm:w-32 object-contain drop-shadow-[0_0_24px_rgba(57,255,20,0.45)] transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <p className="mt-2 line-clamp-2 px-3 text-xs font-bold leading-snug text-[#F9FAFB]">
+              {item.title}
+            </p>
+          </div>
+
+          {/* Bottom badge */}
+          <div className="relative z-10 w-full pb-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#39FF14]/40 bg-[#090D16]/90 px-3 py-1 text-[11px] font-semibold text-[#39FF14] shadow-[0_0_12px_rgba(57,255,20,0.2)]">
+              <Play className="h-3 w-3 fill-current" />
+              <span>Klik untuk Putar Video</span>
             </span>
           </div>
         </div>
       )}
 
-      {/* Measured contrast scrim */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#090D16]/90 via-[#090D16]/30 to-transparent transition-opacity duration-200 group-hover:opacity-90"
-      />
+      {/* Measured contrast scrim only when thumbQuality !== 'fallback' */}
+      {thumbQuality !== 'fallback' && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-[#090D16]/90 via-[#090D16]/30 to-transparent transition-opacity duration-200 group-hover:opacity-90"
+        />
+      )}
 
       {/* Neon Play Button */}
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#39FF14] text-[#090D16] shadow-[0_0_28px_rgba(57,255,20,0.45)] transition-transform duration-200 group-hover:scale-110">
-          <Play className="ml-0.5 h-6 w-6 sm:h-7 sm:w-7 fill-current" aria-hidden="true" />
+      {thumbQuality !== 'fallback' && (
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-full bg-[#39FF14] text-[#090D16] shadow-[0_0_28px_rgba(57,255,20,0.45)] transition-transform duration-200 group-hover:scale-110">
+            <Play className="ml-0.5 h-6 w-6 sm:h-7 sm:w-7 fill-current" aria-hidden="true" />
+          </span>
         </span>
-      </span>
+      )}
 
       {/* Top right format pill */}
-      <span className="absolute top-3 right-3 rounded-md bg-[#090D16]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#39FF14] backdrop-blur-xs border border-[#39FF14]/20">
-        {item.format}
-      </span>
+      {thumbQuality !== 'fallback' && (
+        <span className="absolute top-3 right-3 rounded-md bg-[#090D16]/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#39FF14] backdrop-blur-xs border border-[#39FF14]/20">
+          {item.format}
+        </span>
+      )}
     </button>
   );
 };

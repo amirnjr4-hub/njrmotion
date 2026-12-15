@@ -119,6 +119,50 @@ export const DEFAULT_PACKAGES: ServicePackage[] = [
       'Tetap menjaga kualitas 60 FPS Full HD',
     ],
   },
+  {
+    id: 'pkg-web-umkm',
+    title: 'Landing Page UMKM & Katalog WhatsApp',
+    category: 'Website & Bundling',
+    price: 350000,
+    highlight: 'Siap Pasang di Bio Sosmed',
+    description:
+      'Website satu halaman cepat & mobile-friendly untuk menampung calon pembeli dari TikTok, Reels, dan Status WA.',
+    benefits: [
+      'Desain responsif khusus tampilan HP & Desktop',
+      'Katalog produk/jasa + tombol order langsung ke WhatsApp',
+      'Integrasi lokasi Google Maps & akun media sosial',
+      'Gratis bantuan setting domain .my.id / .web.id',
+    ],
+  },
+  {
+    id: 'pkg-bundling-web-video',
+    title: 'Paket Bundling: Landing Page + 1 Video Maskot 3D',
+    category: 'Website & Bundling',
+    price: 450000,
+    highlight: 'Paket Komplit Paling Laris',
+    description:
+      'Solusi terima beres: video promosi maskot 3D langsung tertanam rapi di halaman utama website usaha Anda.',
+    benefits: [
+      '1 Landing Page UMKM siap pakai',
+      '1 Video Animasi 3D Maskot (45–60 detik) terpasang di web',
+      'Maskot custom seragam brand + VO natural & subtitle',
+      'Garansi 2x revisi minor untuk web & video',
+    ],
+  },
+  {
+    id: 'pkg-web-sekolah-ppdb',
+    title: 'Website Profil Sekolah & Info PPDB Online',
+    category: 'Website & Bundling',
+    price: 750000,
+    description:
+      'Website resmi sekolah atau instansi lengkap dengan halaman informasi PPDB dan alur pendaftaran online.',
+    benefits: [
+      'Halaman profil, fasilitas, galeri & info pendaftaran PPDB',
+      'Tombol pendaftaran terhubung langsung ke WA panitia',
+      'Mendukung embed video profil/PPDB di halaman utama',
+      'Gratis panduan pengelolaan konten & 2x revisi',
+    ],
+  },
 ];
 
 export const DEFAULT_PORTFOLIO: PortfolioItem[] = [
@@ -202,7 +246,7 @@ export const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
 };
 
 export const STORAGE_KEYS = {
-  PACKAGES: 'njr_motion_packages_v2',
+  PACKAGES: 'njr_motion_packages_v3',
   PORTFOLIO: 'njr_motion_portfolio_v3',
   PAYMENT: 'njr_motion_payment_v2',
   CART: 'njr_motion_cart_v1',

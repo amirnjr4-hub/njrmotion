@@ -41,6 +41,7 @@ const PACKAGE_CATEGORIES: PackageCategory[] = [
   'Paket Satuan',
   'Paket Bulanan UMKM',
   'Add-On & Aset',
+  'Website & Bundling',
 ];
 
 export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
@@ -612,6 +613,22 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                     </button>
                   </div>
 
+                  {/* YouTube Visibility Tip */}
+                  <div className="rounded-xl border border-[#39FF14]/30 bg-[#39FF14]/5 p-3.5 text-xs text-[#D1D5DB] flex items-start gap-2.5">
+                    <span className="text-base select-none">💡</span>
+                    <div>
+                      <p className="font-bold text-[#39FF14]">
+                        Tips Thumbnail YouTube Otomatis:
+                      </p>
+                      <p className="mt-0.5 text-[#9CA3AF] leading-relaxed">
+                        Pastikan visibilitas video di <strong>YouTube Studio</strong> diatur ke{' '}
+                        <strong className="text-[#F9FAFB]">Publik (Public)</strong> agar server YouTube
+                        otomatis menyediakan gambar thumbnail untuk pengunjung. Jika video masih bersifat
+                        Pribadi (Private), website akan otomatis menampilkan cover poster 3D maskot NJR Motion.
+                      </p>
+                    </div>
+                  </div>
+
                   {/* Add Portfolio Form */}
                   <form
                     onSubmit={handleAddPortfolio}
@@ -838,6 +855,21 @@ export const AdminPortalModal: React.FC<AdminPortalModalProps> = ({
                               className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
                             />
                           </div>
+                        </div>
+
+                        <div>
+                          <label className="text-[11px] text-[#9CA3AF]">
+                            Custom Thumbnail URL (Opsional — kosongkan jika ingin cover YouTube otomatis)
+                          </label>
+                          <input
+                            type="text"
+                            value={item.thumbnailUrl ?? ''}
+                            onChange={(e) =>
+                              handlePortfolioMetaUpdate(item.id, 'thumbnailUrl', e.target.value)
+                            }
+                            placeholder="https://... atau /assets/..."
+                            className="mt-1 w-full rounded-lg border border-[#1F2937] bg-[#090D16] px-3 py-2 font-mono text-xs text-[#F9FAFB] focus:border-[#39FF14] focus:outline-none"
+                          />
                         </div>
                       </div>
                     ))}
